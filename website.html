@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC-TAC-TOE</title>
+    <link rel="stylesheet" href="./styling.css">
+</head>
+<body>
+        <!-- <section class="overlay1" style="position: relative;height: 100vh;width: 100%;background-color: rgb(133, 69, 17);display: flex; justify-content: center;align-items: center;">
+            <h1>TIC-TAC-TOE</h1>
+            <h3>choose a game</h3>
+            <div class="card" style="width: 50%;">
+                <div onclick="game1()" style="width: 100px;height: 100px;border-radius: 50px;border: black solid;">3X3</div>
+            </div>
+        </section> -->
+
+        <section class="game1" id="game1" style="position: absolute;top: 0;height: 100vh;width: 100%;background-color: rgb(133, 69, 17);">
+            <h1>3x3 TIC-TAC-TOE</h1>
+            <div class="row1">
+                <div class="box" id="box1" onclick="play('box1')"></div>
+                <div class="box" id="box2" onclick="play('box2')"></div>
+                <div class="box" id="box3" onclick="play('box3')"></div>
+            </div>
+            <div class="row2">
+                <div class="box" id="box4" onclick="play('box4')"></div>
+                <div class="box" id="box5" onclick="play('box5')"></div>
+                <div class="box" id="box6" onclick="play('box6')"></div>
+            </div>
+            <div class="row3">
+                <div class="box" id="box7" onclick="play('box7')"></div>
+                <div class="box" id="box8" onclick="play('box8')"></div>
+                <div class="box" id="box9" onclick="play('box9')"></div>
+            </div>
+        </section>
+
+
+        <script>
+
+            // var boxes = document.querySelectorAll('box')
+            // var board = ['','','','','','','','','']
+            // var gameOver = false
+
+            // var x = 'x.png'
+            // var o = 'o.png'
+
+            // var currentplayer=''
+            // // document.getElementById('game1').style.display='none'
+            // // document.getElementById('overlay1').style.display='block'
+
+
+            // function game1(){
+            //     document.getElementById('game1').style.display='block'
+            // }
+
+            // function play(x){
+            //     document.getElementById(x).style.backgroundImage=x
+            // }
+
+            // if(currentplayer=='x'){
+            //     play()
+            // }
+
+
+
+            
+            var boxes = document.querySelectorAll('.box');
+            var board = ["", "", "", "", "", "", "", "", ""];
+            var gameOver = false;
+
+            var xImg = "url('x.png')";
+            var oImg = "url('o.png')";
+
+            function play(id) {
+                let index = parseInt(id.replace("box", "")) - 1;
+
+                // Ignore if already taken or game over
+                if (board[index] !== "" || gameOver) return;
+
+                // Player move
+                board[index] = "X";
+                document.getElementById(id).style.backgroundImage = xImg;
+                checkWinner();
+
+                // Computer move if game not over
+                if (!gameOver) {
+                    setTimeout(computerMove, 500);
+                }
+            }
+
+            function computerMove() {
+                let emptyCells = board
+                    .map((v, i) => (v === "" ? i : null))
+                    .filter(v => v !== null);
+
+                if (emptyCells.length === 0) return;
+
+                let choice = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                board[choice] = "O";
+                document.getElementById("box" + (choice + 1)).style.backgroundImage = oImg;
+                checkWinner();
+            }
+
+            function checkWinner() {
+                const winPatterns = [
+                    [0,1,2],[3,4,5],[6,7,8], // rows
+                    [0,3,6],[1,4,7],[2,5,8], // cols
+                    [0,4,8],[2,4,6]           // diagonals
+                ];
+
+                for (let pattern of winPatterns) {
+                    const [a,b,c] = pattern;
+                    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                        alert(board[a] === "X" ? "You win!" : "Computer wins!");
+                        gameOver = true;
+                        return;
+                    }
+                }
+
+                if (!board.includes("")) {
+                    alert("It's a draw!");
+                    gameOver = true;
+                }
+            }
+        </script>
+
+
+
+
+
+</body>
+</html>

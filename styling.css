@@ -1,0 +1,19 @@
+*{
+    box-sizing: border-box;
+}
+
+.row1,.row2,.row3{
+    display: flex;
+}
+
+.box{
+    border: #000000 solid;
+    height: 100px;
+    width: 100px;
+}
+
+.game1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
